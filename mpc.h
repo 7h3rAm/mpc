@@ -20,6 +20,7 @@ extern "C" {
 #include <string.h>
 #include <math.h>
 #include <errno.h>
+#include <limits.h>
 #include <ctype.h>
 
 /*

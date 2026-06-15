@@ -3515,7 +3515,16 @@ static mpc_parser_t *mpca_grammar_find_parser(char *x, mpca_grammar_st_t *st) {
   /* Case of Number */
   if (is_number(x)) {
 
-    i = strtol(x, NULL, 10);
+    long n = strtol(x, NULL, 10);
+
+    /* Reject numeric references that do not fit in int. parsers_num and i
+       are int; a value above INT_MAX truncates to a negative number, the
+       while loop below never runs, st->parsers stays NULL, and the
+       unconditional return dereferences a NULL parsers array. */
+    if (n > INT_MAX) {
+      return mpc_failf("Invalid Parser position %s! Out of range.", x);
+    }
+    i = (int)n;
 
     while (st->parsers_num <= i) {
       st->parsers_num++;
